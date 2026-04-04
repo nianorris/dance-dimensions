@@ -1,8 +1,51 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://avantdigi.com/#business",
+      "name": "avantDigi",
+      "alternateName": "avant Digi",
+      "description": "Digital marketing agency based in DeKalb, Illinois offering web design, SEO, AI search optimization, social media management, and digital strategy for local businesses.",
+      "url": "https://avantdigi.com",
+      "email": "hello@avantdigi.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "DeKalb",
+        "addressRegion": "IL",
+        "addressCountry": "US"
+      },
+      "areaServed": [
+        { "@type": "City", "name": "DeKalb" },
+        { "@type": "State", "name": "Illinois" }
+      ],
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Springer Creative Associates",
+        "url": "https://springercreative.net"
+      },
+      "sameAs": [],
+      "serviceType": ["Web Design", "SEO", "Digital Marketing", "Social Media Management", "AI Search Optimization"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://avantdigi.com/#website",
+      "url": "https://avantdigi.com",
+      "name": "avantDigi",
+      "publisher": { "@id": "https://avantdigi.com/#business" }
+    }
+  ]
+};
 ---
 
-<BaseLayout title="avantDigi — Digital Marketing & Web Design, DeKalb IL">
+<BaseLayout
+  title="avantDigi — Digital Marketing & Web Design, DeKalb IL"
+  description="avantDigi helps local businesses show up on Google, social media, and AI search. Web design, SEO, and digital marketing based in DeKalb, Illinois."
+  schema={schema}
+>
 
   <!-- TV Hero Unit -->
   <div class="tv mb-24">

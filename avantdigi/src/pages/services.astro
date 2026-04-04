@@ -1,6 +1,51 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "avantDigi Services",
+  "description": "Digital marketing services offered by avantDigi in DeKalb, Illinois",
+  "itemListElement": [
+    {
+      "@type": "ListItem", "position": 1,
+      "item": {
+        "@type": "Service",
+        "name": "Web Design & Development",
+        "description": "Custom websites built on modern, fast frameworks. SEO-ready structure, mobile-first, accessible, and performant. No templates, no bloat.",
+        "provider": { "@type": "LocalBusiness", "name": "avantDigi", "url": "https://avantdigi.com" }
+      }
+    },
+    {
+      "@type": "ListItem", "position": 2,
+      "item": {
+        "@type": "Service",
+        "name": "Digital Strategy",
+        "description": "A plan that connects your website, social, and search presence. Includes competitive analysis, channel recommendations, and a prioritized roadmap.",
+        "provider": { "@type": "LocalBusiness", "name": "avantDigi", "url": "https://avantdigi.com" }
+      }
+    },
+    {
+      "@type": "ListItem", "position": 3,
+      "item": {
+        "@type": "Service",
+        "name": "Social Media & Ads",
+        "description": "Content creation, graphic design, paid social campaigns on Meta and Instagram, Google Ads management, and monthly reporting.",
+        "provider": { "@type": "LocalBusiness", "name": "avantDigi", "url": "https://avantdigi.com" }
+      }
+    },
+    {
+      "@type": "ListItem", "position": 4,
+      "item": {
+        "@type": "Service",
+        "name": "Search & Visibility",
+        "description": "Local SEO, Google Business optimization, on-page SEO, Google AI Overview optimization, and AI search optimization for ChatGPT, Perplexity, and similar tools.",
+        "provider": { "@type": "LocalBusiness", "name": "avantDigi", "url": "https://avantdigi.com" }
+      }
+    }
+  ]
+};
+
 const services = [
   {
     number: '01',
@@ -54,7 +99,12 @@ const services = [
 ];
 ---
 
-<BaseLayout title="Services — avantDigi" showNav={true}>
+<BaseLayout
+  title="Digital Marketing & Web Design Services — avantDigi, DeKalb IL"
+  description="Web design, digital strategy, social media management, SEO, and AI search optimization for local businesses. Based in DeKalb, Illinois."
+  schema={schema}
+  showNav={true}
+>
 
   <!-- Page header -->
   <section class="mb-20">

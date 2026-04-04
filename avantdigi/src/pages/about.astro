@@ -1,8 +1,47 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://avantdigi.com/#business",
+      "name": "avantDigi",
+      "url": "https://avantdigi.com",
+      "email": "hello@avantdigi.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "DeKalb",
+        "addressRegion": "IL",
+        "addressCountry": "US"
+      },
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Springer Creative Associates",
+        "url": "https://springercreative.net"
+      },
+      "employee": { "@id": "https://avantdigi.com/#nia" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://avantdigi.com/#nia",
+      "name": "Nia Springer-Norris",
+      "jobTitle": "Creative Director",
+      "url": "https://nianorris.com",
+      "worksFor": { "@id": "https://avantdigi.com/#business" },
+      "sameAs": ["https://nianorris.com"]
+    }
+  ]
+};
 ---
 
-<BaseLayout title="About — avantDigi" showNav={true}>
+<BaseLayout
+  title="About avantDigi — Digital Marketing Agency, DeKalb IL"
+  description="avantDigi is a DeKalb, Illinois digital marketing agency — the creative branch of Springer Creative Associates. Led by Creative Director Nia Springer-Norris."
+  schema={schema}
+  showNav={true}
+>
 
   <!-- Page header -->
   <section class="mb-20">

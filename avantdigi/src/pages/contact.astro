@@ -2,7 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Contact — avantDigi" showNav={true}>
+<BaseLayout
+  title="Contact avantDigi — Book a Free Consult"
+  description="Ready to show up online? Book a free consultation with avantDigi — a digital marketing agency based in DeKalb, Illinois. We respond within one business day."
+  showNav={true}
+>
 
   <!-- Page header -->
   <section class="mb-20">
@@ -22,8 +26,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         class="flex flex-col gap-6"
       >
         <div class="flex flex-col gap-2">
-          <label class="text-xs uppercase tracking-widest text-[var(--color-muted)]">Your name</label>
+          <label for="name" class="text-xs uppercase tracking-widest text-[var(--color-muted)]">Your name</label>
           <input
+            id="name"
             type="text"
             name="name"
             required
@@ -32,8 +37,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
 
         <div class="flex flex-col gap-2">
-          <label class="text-xs uppercase tracking-widest text-[var(--color-muted)]">Email</label>
+          <label for="email" class="text-xs uppercase tracking-widest text-[var(--color-muted)]">Email</label>
           <input
+            id="email"
             type="email"
             name="email"
             required
@@ -42,8 +48,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
 
         <div class="flex flex-col gap-2">
-          <label class="text-xs uppercase tracking-widest text-[var(--color-muted)]">Business name</label>
+          <label for="business" class="text-xs uppercase tracking-widest text-[var(--color-muted)]">Business name</label>
           <input
+            id="business"
             type="text"
             name="business"
             class="bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-fg)] px-4 py-3 text-sm focus:outline-none focus:border-[var(--color-accent)] transition-colors"
@@ -51,8 +58,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
 
         <div class="flex flex-col gap-2">
-          <label class="text-xs uppercase tracking-widest text-[var(--color-muted)]">What do you need?</label>
+          <label for="message" class="text-xs uppercase tracking-widest text-[var(--color-muted)]">What do you need?</label>
           <textarea
+            id="message"
             name="message"
             rows="5"
             required

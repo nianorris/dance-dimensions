@@ -5,23 +5,59 @@ import Footer from '../components/Footer.astro';
 
 interface Props {
   title?: string;
+  description?: string;
+  canonicalUrl?: string;
+  ogImage?: string;
   showNav?: boolean;
+  schema?: object;
 }
-const { title = 'avantDigi', showNav = false } = Astro.props;
+
+const {
+  title = 'avantDigi — Digital Marketing & Web Design, DeKalb IL',
+  description = 'avantDigi is a digital marketing agency based in DeKalb, Illinois. Web design, SEO, social media, and AI search optimization for local businesses.',
+  canonicalUrl = Astro.url.href,
+  ogImage = '/assets/og-default.png',
+  showNav = false,
+  schema,
+} = Astro.props;
 ---
 
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0a0a" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={`https://avantdigi.com${ogImage}`} />
+    <meta property="og:site_name" content="avantDigi" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`https://avantdigi.com${ogImage}`} />
+
+    <!-- Favicons -->
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#0a0a0a" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
+
+    <!-- JSON-LD structured data -->
+    {schema && (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    )}
   </head>
   <body class="px-8 py-12 md:px-20 md:py-16 lg:px-32 lg:py-20">
     {showNav && <Nav />}
