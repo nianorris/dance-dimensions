@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="About — avantDigi" showNav={true}>
+
+  <!-- Page header -->
+  <section class="mb-20">
+    <p class="text-xs uppercase tracking-[0.2em] text-[var(--color-muted)] mb-6">About</p>
+    <h1 class="text-4xl md:text-6xl font-bold uppercase tracking-tight text-[var(--color-fg)] max-w-3xl">
+      We build real digital presence for real businesses
+    </h1>
+  </section>
+
+  <!-- Main about -->
+  <section class="border-t border-[var(--color-border)] pt-16 grid md:grid-cols-2 gap-16 mb-20">
+    <div>
+      <h2 class="text-xl font-bold uppercase tracking-tight text-[var(--color-fg)] mb-6">The firm</h2>
+      <p class="text-[var(--color-muted)] leading-relaxed mb-4">
+        avantDigi is the creative branch of Springer Creative Associates, an independent firm based in DeKalb, Illinois.
+      </p>
+      <p class="text-[var(--color-muted)] leading-relaxed mb-4">
+        We work with local businesses that want a real digital presence — not a template site and a neglected Instagram.
+      </p>
+      <p class="text-[var(--color-muted)] leading-relaxed">
+        <!-- ADD: More about the firm's history or founding story -->
+      </p>
+    </div>
+    <div>
+      <h2 class="text-xl font-bold uppercase tracking-tight text-[var(--color-fg)] mb-6">The approach</h2>
+      <p class="text-[var(--color-muted)] leading-relaxed mb-4">
+        Most agencies sell packages. We ask questions first.
+      </p>
+      <p class="text-[var(--color-muted)] leading-relaxed mb-4">
+        <!-- ADD: More about your working philosophy, process, or what makes you different -->
+      </p>
+    </div>
+  </section>
+
+  <!-- Values / differentiators -->
+  <section class="mb-20">
+    <p class="text-xs uppercase tracking-[0.2em] text-[var(--color-muted)] mb-12">What we believe</p>
+    <div class="grid md:grid-cols-3 gap-px bg-[var(--color-border)]">
+      <div class="bg-[var(--color-bg)] p-8">
+        <p class="text-[var(--color-accent)] font-bold uppercase tracking-tight mb-3">Transparency</p>
+        <p class="text-sm text-[var(--color-muted)] leading-relaxed">
+          You'll always know what we're doing and why. No black-box strategies.
+        </p>
+      </div>
+      <div class="bg-[var(--color-bg)] p-8">
+        <p class="text-[var(--color-accent)] font-bold uppercase tracking-tight mb-3">Independence</p>
+        <p class="text-sm text-[var(--color-muted)] leading-relaxed">
+          We're not a franchise or a reseller. Every recommendation is ours.
+        </p>
+      </div>
+      <div class="bg-[var(--color-bg)] p-8">
+        <p class="text-[var(--color-accent)] font-bold uppercase tracking-tight mb-3">Currency</p>
+        <p class="text-sm text-[var(--color-muted)] leading-relaxed">
+          Search is changing fast. We stay ahead of it so you don't have to.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="mb-20 border-t border-[var(--color-border)] pt-16">
+    <p class="text-xs uppercase tracking-[0.2em] text-[var(--color-muted)] mb-12">The people</p>
+    <div class="flex flex-col md:flex-row gap-10 items-start">
+      <img
+        src="/assets/nia-media.webp"
+        alt="Nia Springer-Norris"
+        class="headshot"
+      />
+      <div>
+        <a
+          href="https://nianorris.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-lg font-bold uppercase tracking-tight text-[var(--color-fg)] hover:text-[var(--color-accent)] transition-colors no-underline border-none"
+        >
+          Nia Springer-Norris ↗
+        </a>
+        <p class="text-xs text-[var(--color-accent)] uppercase tracking-widest mt-1 mb-4">Creative Director</p>
+        <p class="text-sm text-[var(--color-muted)] leading-relaxed max-w-lg">
+          <!-- ADD: Bio -->
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="border border-[var(--color-border)] p-10 md:p-16">
+    <h2 class="text-3xl md:text-5xl font-bold uppercase tracking-tight mb-6 text-[var(--color-fg)]">
+      Let's work<br /><span class="text-[var(--color-accent)]">together.</span>
+    </h2>
+    <a
+      href="/contact"
+      class="inline-block bg-[var(--color-bg)] text-[var(--color-accent-2)] border border-[var(--color-accent-2)] text-sm font-semibold uppercase tracking-widest px-8 py-4 hover:bg-[var(--color-accent-2)] hover:text-[var(--color-bg)] transition-colors no-underline"
+    >
+      Get in touch
+    </a>
+  </section>
+
+</BaseLayout>
+
+<style>
+  .headshot {
+    width: 128px;
+    height: 128px;
+    object-fit: cover;
+    flex-shrink: 0;
+    display: block;
+    /* double-frame: lime inner, purple outer offset */
+    outline: 2px solid var(--color-accent-2);
+    outline-offset: 5px;
+    box-shadow: 0 0 0 1px var(--color-accent);
+    filter: grayscale(100%);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, outline-color 0.3s ease, filter 0.3s ease;
+  }
+
+  .headshot:hover {
+    filter: grayscale(0%);
+    transform: translate(-3px, -3px);
+    box-shadow: 6px 6px 0 0 var(--color-accent);
+    outline-color: var(--color-accent);
+  }
+</style>

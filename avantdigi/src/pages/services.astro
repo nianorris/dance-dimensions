@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const services = [
+  {
+    number: '01',
+    title: 'Web Design & Development',
+    summary: 'Sites that load fast, look sharp, and are built to be found. No bloat, no mystery pricing.',
+    details: [
+      'Custom design — no templates',
+      'Built on modern, fast frameworks',
+      'SEO-ready structure from day one',
+      'Mobile-first, accessible, performant',
+      'Clear handoff or ongoing support — your choice',
+    ],
+  },
+  {
+    number: '02',
+    title: 'Digital Strategy',
+    summary: 'A plan that connects your website, social, and search presence into something that actually works together.',
+    details: [
+      'Audit of your current digital presence',
+      'Competitive landscape review',
+      'Channel-by-channel recommendations',
+      'Realistic roadmap with priorities',
+      'Ongoing strategy check-ins available',
+    ],
+  },
+  {
+    number: '03',
+    title: 'Social Media & Ads',
+    summary: 'Content creation, graphic design, paid ads — handled. You run your business. We handle your presence.',
+    details: [
+      'Content calendars and copywriting',
+      'Graphic design for posts and stories',
+      'Paid social campaigns (Meta, Instagram)',
+      'Google Ads management',
+      'Monthly reporting you can actually read',
+    ],
+  },
+  {
+    number: '04',
+    title: 'Search & Visibility',
+    summary: 'Whether someone\'s Googling, seeing an AI Overview, or asking an AI assistant — we make sure you show up.',
+    details: [
+      'Local SEO and Google Business optimization',
+      'On-page SEO fundamentals',
+      'Google AI Overview (AIO) optimization',
+      'AI search optimization (ChatGPT, Perplexity, etc.)',
+      'Citation building and directory management',
+      'Rank tracking and transparency reporting',
+    ],
+  },
+];
+---
+
+<BaseLayout title="Services — avantDigi" showNav={true}>
+
+  <!-- Page header -->
+  <section class="mb-20">
+    <p class="text-xs uppercase tracking-[0.2em] text-[var(--color-accent)] mb-6">Services</p>
+    <h1 class="text-4xl md:text-6xl font-bold uppercase tracking-tight text-[var(--color-fg)] max-w-3xl">
+      Strategic work. <span class="text-[var(--color-accent-2)]">Real results.</span>
+    </h1>
+  </section>
+
+  <!-- Service sections -->
+  {services.map((s, i) => {
+    const isEven = i % 2 === 0;
+    return (
+      <section class={`border-t py-16 grid md:grid-cols-2 gap-12 ${isEven ? 'border-[var(--color-accent)]' : 'border-[var(--color-accent-2)]'}`} style="border-top-width: 1px; opacity: 1;">
+        <div>
+          <p class={`text-xs uppercase tracking-[0.2em] mb-4 ${isEven ? 'text-[var(--color-accent)]' : 'text-[var(--color-accent-2)]'}`}>{s.number}</p>
+          <h2 class="text-2xl md:text-3xl font-bold uppercase tracking-tight text-[var(--color-fg)] mb-6">{s.title}</h2>
+          <p class="text-[var(--color-muted)] leading-relaxed">{s.summary}</p>
+        </div>
+        <ul class="flex flex-col gap-3 justify-center">
+          {s.details.map((item) => (
+            <li class="flex items-start gap-3 text-sm text-[var(--color-muted)]">
+              <span class={`mt-0.5 flex-shrink-0 ${isEven ? 'text-[var(--color-accent)]' : 'text-[var(--color-accent-2)]'}`}>—</span>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </section>
+    );
+  })}
+
+  <!-- CTA -->
+  <section class="border border-[var(--color-border)] p-10 md:p-16 mt-20">
+    <h2 class="text-3xl md:text-5xl font-bold uppercase tracking-tight mb-6 text-[var(--color-fg)]">
+      Not sure what<br /><span class="text-[var(--color-accent)]">you need?</span>
+    </h2>
+    <p class="text-[var(--color-muted)] mb-10 max-w-md">
+      That's what the free consult is for. We'll figure it out together.
+    </p>
+    <a
+      href="/contact"
+      class="inline-block bg-[var(--color-bg)] text-[var(--color-accent-2)] border border-[var(--color-accent-2)] text-sm font-semibold uppercase tracking-widest px-8 py-4 hover:bg-[var(--color-accent-2)] hover:text-[var(--color-bg)] transition-colors no-underline"
+    >
+      Book a free consult
+    </a>
+  </section>
+
+</BaseLayout>

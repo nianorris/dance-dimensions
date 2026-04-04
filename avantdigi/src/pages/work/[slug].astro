@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Screenshot from '../../components/Screenshot.astro';
+
+// Replicate the same array from work/index.astro
+// Later this can be moved to a shared data file or content collection
+const projects = [
+  {
+    slug: 'dekalb-county-parent',
+    client: 'DeKalb County Parent',
+    title: 'DeKalb County Parent',
+    tags: ['Web Design & Development', 'SEO & AIO', 'Branding', 'Content Strategy', 'Social Media'],
+    summary: 'Part of Springer Creative Associates. Built a directory for parents to find summer camps.',
+    year: '2026',
+    screenshot: '/assets/portfolio/screenshot-dekalb-parent.png',
+    problem: '',
+    solution: '',
+    results: [],
+    url: 'https://dekalbparent.org',
+  },
+  {
+    slug: 'earthpop-building',
+    client: 'Earthpop Building Inc',
+    title: 'Earthpop Building Inc',
+    tags: ['Web Design'],
+    summary: 'One sentence describing the outcome or what you did.',
+    year: '2024',
+    screenshot: '/assets/portfolio/screenshot-earthpop.png',
+    problem: '',
+    solution: '',
+    results: [],
+    url: 'https://earthpopbuilding.com',
+  },
+  {
+    slug: 'greenacre-cleaners',
+    client: 'Greenacre Cleaners',
+    title: 'Greenacre Cleaners',
+    tags: ['Web Design'],
+    summary: 'One sentence describing the outcome or what you did.',
+    year: '2024',
+    screenshot: '/assets/portfolio/screenshot-greenacre.png',
+    problem: '',
+    solution: '',
+    results: [],
+    url: 'https://greenacrecleaners.com',
+  },
+  {
+    slug: 'nia-norris',
+    client: 'Nia Norris',
+    title: 'Nia Norris',
+    tags: ['Web Design'],
+    summary: 'One sentence describing the outcome or what you did.',
+    year: '2025',
+    screenshot: '/assets/portfolio/screenshot-nianorris.png',
+    problem: '',
+    solution: '',
+    results: [],
+    url: 'https://nianorris.com',
+  },
+];
+
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: p }));
+}
+
+const project = Astro.props;
+---
+
+<BaseLayout title={`${project.client} — avantDigi`} showNav={true}>
+
+  <!-- Back -->
+  <a href="/work" class="text-xs uppercase tracking-widest text-[var(--color-muted)] hover:text-[var(--color-accent)] transition-colors no-underline border-none mb-16 inline-block">
+    ← All work
+  </a>
+
+  <!-- Header -->
+  <section class="mb-20">
+    <p class="text-xs uppercase tracking-[0.2em] text-[var(--color-muted)] mb-4">{project.client} · {project.year}</p>
+    <h1 class="text-4xl md:text-6xl font-bold uppercase tracking-tight text-[var(--color-fg)] max-w-3xl mb-6">
+      {project.title}
+    </h1>
+    <div class="flex gap-2 flex-wrap">
+      {project.tags.map((tag) => (
+        <span class="text-xs uppercase tracking-widest text-[var(--color-muted)] border border-[var(--color-border)] px-3 py-1">
+          {tag}
+        </span>
+      ))}
+    </div>
+  </section>
+
+  <!-- Screenshot -->
+  <div class="mb-20 max-w-3xl">
+    {project.screenshot
+      ? <Screenshot src={project.screenshot} alt={project.title} href={project.url || undefined} />
+      : (
+        <div class="aspect-video bg-[var(--color-surface)] border border-[var(--color-border)] flex items-center justify-center">
+          <p class="text-xs uppercase tracking-widest text-[var(--color-muted)]">Screenshot coming</p>
+        </div>
+      )
+    }
+  </div>
+
+  <!-- Case study body -->
+  <div class="grid md:grid-cols-2 gap-16 border-t border-[var(--color-border)] pt-16 mb-20">
+    <div>
+      <p class="text-xs uppercase tracking-[0.2em] text-[var(--color-muted)] mb-6">The problem</p>
+      <p class="text-[var(--color-muted)] leading-relaxed">
+        {project.problem || '<!-- ADD: Problem description -->'}
+      </p>
+    </div>
+    <div>
+      <p class="text-xs uppercase tracking-[0.2em] text-[var(--color-muted)] mb-6">The solution</p>
+      <p class="text-[var(--color-muted)] leading-relaxed">
+        {project.solution || '<!-- ADD: Solution description -->'}
+      </p>
+    </div>
+  </div>
+
+  <!-- Results -->
+  {project.results.length > 0 && (
+    <section class="border-t border-[var(--color-border)] pt-16 mb-20">
+      <p class="text-xs uppercase tracking-[0.2em] text-[var(--color-muted)] mb-12">Results</p>
+      <div class="grid md:grid-cols-3 gap-px bg-[var(--color-border)]">
+        {project.results.map((r) => (
+          <div class="bg-[var(--color-bg)] p-8">
+            <p class="text-[var(--color-accent)] font-bold uppercase tracking-tight">{r}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- Live link -->
+  {project.url && (
+    <div class="mb-20">
+      <a
+        href={project.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-sm uppercase tracking-widest text-[var(--color-accent-2)] hover:text-[var(--color-accent)] transition-colors no-underline border-none"
+      >
+        View live site →
+      </a>
+    </div>
+  )}
+
+  <!-- Next steps CTA -->
+  <section class="border border-[var(--color-border)] p-10 md:p-16">
+    <h2 class="text-3xl font-bold uppercase tracking-tight mb-6 text-[var(--color-fg)]">
+      Want results like this?
+    </h2>
+    <a
+      href="/contact"
+      class="inline-block bg-[var(--color-bg)] text-[var(--color-accent-2)] border border-[var(--color-accent-2)] text-sm font-semibold uppercase tracking-widest px-8 py-4 hover:bg-[var(--color-accent-2)] hover:text-[var(--color-bg)] transition-colors no-underline"
+    >
+      Book a free consult
+    </a>
+  </section>
+
+</BaseLayout>

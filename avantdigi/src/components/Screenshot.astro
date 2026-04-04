@@ -1,0 +1,134 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  href?: string; // optional link to live site
+}
+const { src, alt, href } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag
+  class="screenshot-frame"
+  {...href ? { href, target: '_blank', rel: 'noopener noreferrer' } : {}}
+>
+  <!-- Monitor neck + base -->
+  <div class="monitor-bezel">
+    <div class="monitor-screen">
+      <img src={src} alt={alt} class="monitor-img" />
+      <div class="monitor-scanlines"></div>
+    </div>
+    <div class="monitor-chin">
+      <div class="monitor-led"></div>
+    </div>
+  </div>
+  <div class="monitor-neck"></div>
+  <div class="monitor-base"></div>
+</Tag>
+
+<style>
+  .screenshot-frame {
+    display: block;
+    text-decoration: none;
+    border: none;
+    width: 100%;
+  }
+
+  /* Outer bezel */
+  .monitor-bezel {
+    background: #1a1a1a;
+    border-radius: 10px 10px 6px 6px;
+    padding: 10px 10px 0;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.06),
+      0 20px 60px rgba(0,0,0,0.7),
+      0 0 0 2px #0e0e0e;
+    transition: box-shadow 0.3s ease;
+  }
+
+  .screenshot-frame:hover .monitor-bezel {
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.06),
+      0 24px 70px rgba(0,0,0,0.8),
+      0 0 0 2px var(--color-accent);
+  }
+
+  /* Screen area */
+  .monitor-screen {
+    position: relative;
+    border-radius: 4px 4px 0 0;
+    overflow: hidden;
+    background: #000;
+    aspect-ratio: 16 / 9;
+  }
+
+  .monitor-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(100%) contrast(1.05);
+    transition: filter 0.4s ease;
+  }
+
+  .screenshot-frame:hover .monitor-img {
+    filter: grayscale(0%) contrast(1);
+  }
+
+  /* Scanlines */
+  .monitor-scanlines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(0,0,0,0.07) 3px,
+      rgba(0,0,0,0.07) 4px
+    );
+  }
+
+  /* Chin bar below screen */
+  .monitor-chin {
+    background: #1a1a1a;
+    height: 28px;
+    border-radius: 0 0 6px 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Power LED on chin */
+  .monitor-led {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #00e676;
+    box-shadow: 0 0 4px #00e676;
+    animation: led-pulse 2.5s ease-in-out infinite;
+  }
+
+  @keyframes led-pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.35; }
+  }
+
+  /* Stand */
+  .monitor-neck {
+    width: 20px;
+    height: 20px;
+    background: #161616;
+    margin: 0 auto;
+    clip-path: polygon(30% 0%, 70% 0%, 85% 100%, 15% 100%);
+  }
+
+  .monitor-base {
+    width: 35%;
+    height: 8px;
+    background: #1a1a1a;
+    margin: 0 auto;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  }
+</style>

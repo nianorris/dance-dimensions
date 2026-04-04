@@ -1,0 +1,31 @@
+---
+const links = [
+  { href: '/work',     label: 'Work'     },
+  { href: '/services', label: 'Services' },
+  { href: '/about',    label: 'About'    },
+  { href: '/contact',  label: 'Contact'  },
+];
+
+const current = Astro.url.pathname;
+---
+
+<nav class="flex items-center justify-between mb-20">
+  <a href="/" class="logo text-xl no-underline border-none">avant<span>Digi</span></a>
+  <ul class="flex gap-8 list-none m-0 p-0">
+    {links.map(({ href, label }) => (
+      <li>
+        <a
+          href={href}
+          class:list={[
+            'text-xs uppercase tracking-widest transition-colors no-underline border-none',
+            current.startsWith(href)
+              ? 'text-[var(--color-fg)]'
+              : 'text-[var(--color-muted)] hover:text-[var(--color-accent)]'
+          ]}
+        >
+          {label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
