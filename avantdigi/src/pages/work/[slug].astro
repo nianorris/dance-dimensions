@@ -2,92 +2,68 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Screenshot from '../../components/Screenshot.astro';
 
+// Replicate the same array from work/index.astro
+// Later this can be moved to a shared data file or content collection
+const projects = [
+  {
+    slug: 'dekalb-county-parent',
+    client: 'DeKalb County Parent',
+    title: 'DeKalb County Parent',
+    tags: ['Web Design & Development', 'SEO & AIO', 'Branding', 'Content Strategy', 'Social Media'],
+    summary: 'Built a directory for parents to find summer camps.',
+    year: '2026',
+    screenshot: '/assets/portfolio/screenshot-dekalb-parent.png',
+    url: 'https://dekalbparent.com',
+  },
+  {
+    slug: 'earthpop-building',
+    client: 'Earthpop Building Inc',
+    title: 'Earthpop Building Inc',
+    tags: ['Web Design'],
+    summary: 'One sentence describing the outcome or what you did.',
+    year: '2024',
+    screenshot: '/assets/portfolio/screenshot-earthpop.png',
+    problem: '',
+    solution: '',
+    results: [],
+    url: 'https://earthpopbuilding.com',
+  },
+  {
+    slug: 'greenacre-cleaners',
+    client: 'Greenacre Cleaners',
+    title: 'Greenacre Cleaners',
+    tags: ['Web Design'],
+    summary: 'One sentence describing the outcome or what you did.',
+    year: '2024',
+    screenshot: '/assets/portfolio/screenshot-greenacre.png',
+    problem: '',
+    solution: '',
+    results: [],
+    url: 'https://greenacrecleaners.com',
+  },
+  {
+    slug: 'nia-norris',
+    client: 'Nia Norris',
+    title: 'Nia Norris',
+    tags: ['Web Design'],
+    summary: 'One sentence describing the outcome or what you did.',
+    year: '2025',
+    screenshot: '/assets/portfolio/screenshot-nianorris.png',
+    problem: '',
+    solution: '',
+    results: [],
+    url: 'https://nianorris.com',
+  },
+];
+
 export function getStaticPaths() {
-  const projects = [
-    {
-      slug: 'dekalb-county-parent',
-      client: 'DeKalb County Parent',
-      title: 'DeKalb County Parent',
-      tags: ['Web Design & Development', 'Digital Strategy', 'Social Media & Ads', 'Search & Visibility', 'Branding'],
-      summary: 'Astro-built summer camp directory and hyperlocal media hub for DeKalb County parents.',
-      year: '2026',
-      screenshot: '/assets/portfolio/screenshot-dekalb-parent.png',
-      problem: '',
-      solution: '',
-      results: [],
-      url: 'https://dekalbparent.com',
-    },
-    {
-      slug: 'earthpop-building',
-      client: 'Earthpop Building Inc',
-      title: 'Earthpop Building Inc',
-      tags: ['Web Design & Development', 'Search & Visibility'],
-      summary: 'Custom React site with a project gallery built to help Earthpop Building put their best work in front of the right clients.',
-      year: '2025',
-      screenshot: '/assets/portfolio/screenshot-earthpop.png',
-      problem: '',
-      solution: '',
-      results: [],
-      url: 'https://earthpopbuilding.com',
-    },
-    {
-      slug: 'greenacre-cleaners',
-      client: 'Greenacre Cleaners',
-      title: 'Greenacre Cleaners',
-      tags: ['Web Design & Development', 'Digital Strategy', 'Social Media & Ads', 'Search & Visibility', 'Branding'],
-      summary: 'WordPress site, branding, and full social media management for a local dry cleaner ready to own their market.',
-      year: '2025',
-      screenshot: '/assets/portfolio/screenshot-greenacre.png',
-      problem: '',
-      solution: '',
-      results: [],
-      url: 'https://greenacrecleaners.com',
-    },
-    {
-      slug: 'nia-norris',
-      client: 'Nia Norris',
-      title: 'Nia Norris',
-      tags: ['Web Design & Development', 'Search & Visibility', 'Branding'],
-      summary: 'Portfolio site for journalist and educator Nia Springer-Norris — built to showcase her work and voice.',
-      year: '2025',
-      screenshot: '/assets/portfolio/screenshot-nianorris.png',
-      problem: '',
-      solution: '',
-      results: [],
-      url: 'https://nianorris.com',
-    },
-  ];
   return projects.map((p) => ({ params: { slug: p.slug }, props: p }));
 }
 
 const project = Astro.props;
-
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "CreativeWork",
-  "name": project.title,
-  "description": project.summary,
-  "url": project.url,
-  "dateCreated": project.year,
-  "creator": {
-    "@type": "Organization",
-    "name": "avantDigi",
-    "url": "https://avantdigi.com"
-  },
-  "client": {
-    "@type": "Organization",
-    "name": project.client
-  },
-  "keywords": project.tags.join(', ')
-};
 ---
 
-<BaseLayout
-  title={`${project.client} — Web Design & Digital Marketing by avantDigi`}
-  description={project.summary}
-  schema={schema}
-  showNav={true}
->
+<BaseLayout title={`${project.client} — avantDigi`} showNav={true}>
 
   <!-- Back -->
   <a href="/work" class="text-xs uppercase tracking-widest text-[var(--color-muted)] hover:text-[var(--color-accent)] transition-colors no-underline border-none mb-16 inline-block">
