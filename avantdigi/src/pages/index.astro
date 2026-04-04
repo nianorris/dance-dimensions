@@ -19,6 +19,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </p>
       </div>
       <div class="tv-vignette"></div>
+      <div class="crack-overlay" id="crackOverlay" aria-hidden="true"></div>
     </div>
 
     <!-- Panel / Dials -->
@@ -128,11 +129,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </a>
   </section>
 
-  <!-- Footer -->
-  <footer class="flex items-center justify-between pt-8 border-t border-[var(--color-border)]">
-    <p class="logo text-sm">avant<span>Digi</span></p>
-    <p class="text-xs text-[var(--color-muted)] uppercase tracking-widest">DeKalb, IL</p>
-  </footer>
 
 </BaseLayout>
 
@@ -323,8 +319,298 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     color: var(--color-accent);
   }
 
+  /* ── Crack overlay ───────────────────────────────────── */
+  .crack-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+  }
+
+  .crack-svg {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.05s ease;
+  }
+
+  .crack-overlay.visible .crack-svg {
+    opacity: 1;
+  }
+
+  .crack-path {
+    stroke: rgba(255, 255, 255, 0.85);
+    stroke-width: 1.2;
+    fill: none;
+    stroke-linecap: round;
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    transition: stroke-dashoffset 0s;
+  }
+
+  .crack-overlay.visible .crack-path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.25s ease-out;
+  }
+
+  .crack-impact {
+    opacity: 0;
+    transition: opacity 0.05s;
+  }
+
+  .crack-overlay.visible .crack-impact {
+    opacity: 1;
+  }
+
+  /* Screen distortion when cracked */
+  .tv-screen.cracked .monitor-img,
+  .tv-screen.cracked .tv-inner {
+    filter: contrast(1.1) saturate(0.8);
+  }
+
+  /* Hover — crank static */
+  .tv-screen:hover .static-bg::before {
+    opacity: 0.7;
+    animation-duration: 0.03s;
+  }
+
+  .tv-screen:hover .tv-vignette {
+    opacity: 0.4;
+  }
+
+  .tv-screen {
+    transition: box-shadow 0.2s ease;
+  }
+
+  .tv-screen:hover {
+    box-shadow:
+      inset 0 0 100px rgba(0, 0, 0, 0.9),
+      0 0 0 3px #141414,
+      0 0 0 5px #262626,
+      0 0 40px rgba(200, 255, 0, 0.15),
+      0 0 80px rgba(200, 255, 0, 0.07);
+    animation: screen-flicker 0.15s step-start infinite;
+  }
+
+  @keyframes screen-flicker {
+    0%   { filter: brightness(1); }
+    25%  { filter: brightness(1.08); }
+    50%  { filter: brightness(0.95); }
+    75%  { filter: brightness(1.05); }
+    100% { filter: brightness(1); }
+  }
+
   @media (max-width: 640px) {
     .tv-inner { padding: 2rem 1.75rem; min-height: 280px; }
     .dial-knob { width: 36px; height: 36px; }
   }
 </style>
+
+<script>
+  const screen = document.querySelector('.tv-screen');
+  let audioCtx = null;
+  let noiseNode = null;
+  let gainNode = null;
+
+  function buildNoise(ctx) {
+    const bufferSize = ctx.sampleRate * 2;
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = Math.random() * 2 - 1;
+    }
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    source.loop = true;
+    return source;
+  }
+
+  screen?.addEventListener('mouseenter', () => {
+    audioCtx = new AudioContext();
+
+    // Bandpass filter — makes it sound like TV static, not pure hiss
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = 1800;
+    filter.Q.value = 0.6;
+
+    gainNode = audioCtx.createGain();
+    gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
+    gainNode.gain.linearRampToValueAtTime(0.18, audioCtx.currentTime + 0.15);
+
+    noiseNode = buildNoise(audioCtx);
+    noiseNode.connect(filter);
+    filter.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+    noiseNode.start();
+  });
+
+  screen?.addEventListener('mouseleave', () => {
+    if (!audioCtx || !gainNode) return;
+    gainNode.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.3);
+    setTimeout(() => {
+      noiseNode?.stop();
+      audioCtx?.close();
+      audioCtx = null;
+      noiseNode = null;
+      gainNode = null;
+    }, 350);
+
+  });
+
+  // ── Crack on click ──────────────────────────────────────
+  const crackOverlay = document.getElementById('crackOverlay');
+  const NS = 'http://www.w3.org/2000/svg';
+
+  const crackPaths = [
+    // Main arms            d                                     delay
+    { d: 'M0,0 L18,-22 L34,-48 L55,-78 L85,-110',               delay: 0   },
+    { d: 'M0,0 L-12,-18 L-28,-42 L-44,-80',                     delay: 20  },
+    { d: 'M0,0 L22,-8 L50,2 L82,14 L115,22',                    delay: 10  },
+    { d: 'M0,0 L16,22 L28,52 L38,88',                           delay: 30  },
+    { d: 'M0,0 L-8,20 L-18,50 L-22,90 L-18,120',                delay: 15  },
+    { d: 'M0,0 L-28,4 L-58,-8 L-90,-14',                        delay: 25  },
+    // Secondary branches
+    { d: 'M34,-48 L48,-38 L60,-28',                              delay: 80  },
+    { d: 'M55,-78 L42,-88 L30,-95',                              delay: 90  },
+    { d: 'M-28,-42 L-40,-30 L-50,-20',                          delay: 85  },
+    { d: 'M50,2 L55,18 L58,32',                                  delay: 95  },
+    { d: 'M28,52 L40,48 L55,46',                                 delay: 100 },
+    { d: 'M-18,50 L-32,42 L-44,36',                             delay: 110 },
+    { d: 'M-58,-8 L-60,8 L-62,20',                              delay: 105 },
+    // Tiny tertiary
+    { d: 'M48,-38 L55,-28',                                      delay: 160 },
+    { d: 'M-40,-30 L-30,-20',                                    delay: 165 },
+    { d: 'M40,48 L50,55',                                        delay: 170 },
+  ];
+
+  const bleedColors = [
+    'rgba(200,255,0,',    // lime
+    'rgba(179,71,255,',   // purple
+    'rgba(0,210,255,',    // cyan
+    'rgba(255,60,120,',   // hot pink
+  ];
+
+  function buildCrackSvg(x, y) {
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '-150 -150 300 300');
+    svg.style.cssText = `
+      position: absolute;
+      width: 420px; height: 420px;
+      left: ${x}px; top: ${y}px;
+      transform: translate(-50%, -50%) scale(${0.7 + Math.random() * 0.7}) rotate(${Math.random() * 360}deg);
+      pointer-events: none;
+      overflow: visible;
+    `;
+
+    // SVG defs: blur filter for bleed glow
+    const defs = document.createElementNS(NS, 'defs');
+    const filterId = `blur-${Date.now()}`;
+    defs.innerHTML = `
+      <filter id="${filterId}" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="3.5" result="blur"/>
+        <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+      </filter>
+    `;
+    svg.appendChild(defs);
+
+    // Central bleed blob at impact point
+    const blob = document.createElementNS(NS, 'ellipse');
+    const blobColor = bleedColors[Math.floor(Math.random() * bleedColors.length)];
+    blob.setAttribute('cx', '0'); blob.setAttribute('cy', '0');
+    blob.setAttribute('rx', String(10 + Math.random() * 8));
+    blob.setAttribute('ry', String(8 + Math.random() * 6));
+    blob.setAttribute('fill', blobColor + '0.55)');
+    blob.setAttribute('filter', `url(#${filterId})`);
+    svg.appendChild(blob);
+
+    // Impact dot (white center)
+    const dot = document.createElementNS(NS, 'circle');
+    dot.setAttribute('cx', '0'); dot.setAttribute('cy', '0'); dot.setAttribute('r', '4');
+    dot.setAttribute('fill', 'rgba(255,255,255,0.9)');
+    svg.appendChild(dot);
+
+    // Crack paths: bleed layer + white crack line
+    crackPaths.forEach(({ d }) => {
+      const color = bleedColors[Math.floor(Math.random() * bleedColors.length)];
+
+      // Bleed glow behind the crack
+      const bleed = document.createElementNS(NS, 'path');
+      bleed.setAttribute('d', d);
+      bleed.setAttribute('stroke', color + '0.55)');
+      bleed.setAttribute('stroke-width', '5');
+      bleed.setAttribute('fill', 'none');
+      bleed.setAttribute('stroke-linecap', 'round');
+      bleed.setAttribute('filter', `url(#${filterId})`);
+      bleed.style.strokeDasharray  = '1000';
+      bleed.style.strokeDashoffset = '1000';
+      svg.appendChild(bleed);
+
+      // White crack line on top
+      const path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', d);
+      path.setAttribute('stroke', 'rgba(255,255,255,0.9)');
+      path.setAttribute('stroke-width', '1.2');
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke-linecap', 'round');
+      path.style.strokeDasharray  = '1000';
+      path.style.strokeDashoffset = '1000';
+      svg.appendChild(path);
+    });
+
+    return svg;
+  }
+
+  function playCrack() {
+    const ctx = new AudioContext();
+    const bufferSize = Math.floor(ctx.sampleRate * 0.12);
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 2);
+    }
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = 3000;
+    filter.Q.value = 0.4;
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(2.5, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    source.start();
+    setTimeout(() => ctx.close(), 300);
+  }
+
+  screen?.addEventListener('click', (e) => {
+    if (!crackOverlay) return;
+    const rect = screen.getBoundingClientRect();
+    const svg = buildCrackSvg(e.clientX - rect.left, e.clientY - rect.top);
+    crackOverlay.appendChild(svg);
+
+    // Force reflow so browser commits the initial dashoffset=1000 before we transition
+    svg.getBoundingClientRect();
+
+    // Each crack has a bleed path + a white path — animate both together
+    const allPaths = Array.from(svg.querySelectorAll('path'));
+    // allPaths order: [bleed0, white0, bleed1, white1, ...]
+    crackPaths.forEach(({ delay }, i) => {
+      const bleed = allPaths[i * 2];
+      const white = allPaths[i * 2 + 1];
+      setTimeout(() => {
+        [bleed, white].forEach(p => {
+          p.style.transition = 'stroke-dashoffset 0.25s ease-out';
+          p.style.strokeDashoffset = '0';
+        });
+      }, delay + 16);
+    });
+
+    screen.classList.add('cracked');
+    playCrack();
+  });
+</script>
